@@ -1,5 +1,5 @@
 ZooDB is an object oriented database based on the JDO 3.0 standard.
-It is written by Tilmann Zaeschke.
+It is written by Tilmann Zäschke.
 It is licensed under GPLv3 (GNU Public License), see file COPYING.
 
 ZooDB is also available via maven:
