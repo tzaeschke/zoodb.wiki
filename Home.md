@@ -1,9 +1,8 @@
-
 ![ZooDB](https://github.com/tzaeschke/zoodb/raw/master/doc/images/logo_510412_web.png)
 
 
 ZooDB is an object oriented database based on the JDO 3.0 standard.
-It is written by Tilmann Zäschke.
+It is written mainly by Tilmann Zäschke.
 It is licensed under GPLv3 (GNU Public License), see file COPYING.
 
 ZooDB is also available via maven:
@@ -27,7 +26,7 @@ Current Features
 - Fast (4x faster than db4o using db4o's PolePosition benchmark suite).
 - Reasonably scalable, has been used successfully with 60,000,000+ objects in a 30+ GB database.
 - Maximum object count: 2^63.
-- Maximum database size depends on (configurable) cluster size: 2^31 * CLUSTER_SIZE. With default cluster size: 2^31 * 4KB = 8TB.
+- Maximum database size depends on (configurable) page size: 2^31 * PAGE_SIZE. With default page size: 2^31 * 4KB = 8TB.
 - Crash-recovery/immunity (dual flush, no log-file required).
 - Standard stuff: commit/rollback, query, indexing, lazy-loading, transitive persistence & updates, embedded object support (second class objects).
 - Queries support standard operators, indexing, parameters, aggregation (avg, max, min), projection, uniqueness and setting result classes (partial).
@@ -68,3 +67,9 @@ Contact
 =======
 zoodb(AT)gmx(DOT)de
 
+Contributors
+============
+Tobias Gmünder (profiling)
+Jonas Nick (prefix-sharing index)
+Bogdan Vancea (prefix-sharing index)
+Tilmann Zäschke
