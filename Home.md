@@ -41,7 +41,6 @@ Current Limitations
 - Schema evolution is ~90% complete (updating OIDs is not properly supported, no low level queries)
   --> Queries don't work with lazy evolution.
 - No backup (except copying the DB file).
-- Single process usage only.
 - Not thread-safe.
 - No stand-alone server.
 - JDO only partially supported:
