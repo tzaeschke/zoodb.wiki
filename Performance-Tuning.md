@@ -13,3 +13,10 @@ or for all queries:
 
     pm.setIgnoreCache(true);
 
+
+
+### Commit()
+Commit can be sped up by retaining the values (they are normally 'hollowed', which takes time,  to reduce memory consumption):
+
+    pm.currentTransaction().setRetainValues(retainValues);
+
