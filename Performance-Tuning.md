@@ -18,5 +18,5 @@ or for all queries:
 ### Commit()
 Commit can be sped up by retaining the values (to reduce memory consumption they are normally 'hollowed', which takes time):
 
-    pm.currentTransaction().setRetainValues(retainValues);
+    pm.currentTransaction().setRetainValues(true);
 
