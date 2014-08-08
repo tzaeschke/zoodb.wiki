@@ -1,0 +1,3 @@
+- Provide root object support to completely avoid queries.
+- Root support is even more useful with Persistence-always (persistence by class) support 
+- Support continuous commit? I.e. commit after each operation. Non-ACID, but convenient...
