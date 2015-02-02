@@ -11,4 +11,9 @@ and these
 
 then ZooDB is recursively loading too many objects into the client. Objects are loaded because the objects contain a HashMap (or similar) or other objects. Whenever an object is loaded into memory, 'empty' objects are used fill any HashMaps it has. However, filling such a HashMap involves calling `hashCode()` on the empty objects, which in turn causes them to become non-empty (materialised in memory). If these objects also contains HashMaps, then we or loading objects in that HashMap as well.
 
-Solution: Avoid using HashMap (use IdenityHashMap instead) or avoid implementing hashCode().
+Solution: Avoid using HashMap (use IdenityHashMap instead), or avoid implementing hashCode(), or use something like this if possible:
+
+    @Override
+    public int hashCode() {
+    	return super.hashCode();
+    }
