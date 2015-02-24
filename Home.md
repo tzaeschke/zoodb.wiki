@@ -29,7 +29,7 @@ Current Features
 - Maximum database size depends on (configurable) page size: 2^31 * PAGE_SIZE. With default page size: 2^31 * 4KB = 8TB.
 - Crash-recovery/immunity (dual flush, no log-file required).
 - Standard stuff: commit/rollback, query, indexing, lazy-loading, transitive persistence & updates (persistence by reachability), automatic schema definition, embedded object support (second class objects).
-- Queries support standard operators, indexing, parameters, aggregation (avg, max, min), projection, uniqueness and setting result classes (partial).
+- Queries support standard operators, indexing, parameters, aggregation (avg, max, min), projection, uniqueness, ORDER BY and setting result classes (partial).
 - Multi-user/-session capability (optimistic TX), but currently not terribly efficient.
 - Thread-safe.
 - XML export/import (currently only binary attributes).
@@ -44,7 +44,7 @@ Current Limitations
 - No backup (except copying the DB file).
 - Single process use only (no stand-alone server).
 - JDO only partially supported:
-  - Some query features not supported: group by, order by, range, variables, imports, setting result classes (partial).  
+  - Some query features not supported: group by, range, variables, imports, setting result classes (partial).  
   - No XML config or Annotations; configuration only via Java API.
   - Manual enhancement of classes required (insert activateRead()/activateWrite() & extend provided super-class).
 - Little documentation (some example code), but follows JDO 3.0 spec.
