@@ -35,7 +35,7 @@ Current Features
 - XML export/import (currently only binary attributes).
 - Some examples are available in the 'examples' folder.
 - Open source (GPLv3).
-
+Note that some features may be only available in the latest snapshot.
 
 Current Limitations
 ===================
