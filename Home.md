@@ -36,7 +36,7 @@ Current Features
 - Some examples are available in the 'examples' folder.
 - Open source (GPLv3).
 
-Note that some features may be only available in the latest snapshot.
+Note that some features may be available in the latest snapshot only.
 
 Current Limitations
 ===================
