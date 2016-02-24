@@ -1,11 +1,11 @@
 ## Examples
 
-ZooDB contains usage examples in the `/examples` [folder](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo).
+ZooDB contains usage examples in the [`/examples`](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo) folder.
 
 
-### Example 1 -- Basic Usage
+### Example 1 - Basic Usage
 
-[Example 1](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex1)
+[Code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex1)
 
 This example demonstrates basic functionality:
 * Create/delete databases
@@ -16,9 +16,9 @@ This example demonstrates basic functionality:
 * Extents: a faster query, but without filter
 
 
-### Example 2: Inheritance, Navigation & Path-Queries
+### Example 2 - Inheritance, Navigation & Path-Queries
 
-[Example 2](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex2)
+[Code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex2)
 
 This example demonstrates some more advanced features:
 * How to handle inheritance: Simply extend a persistent class
