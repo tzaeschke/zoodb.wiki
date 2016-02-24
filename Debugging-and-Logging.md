@@ -12,7 +12,7 @@ The `DBLogger` has a public static Java `Logger` instance, which can also be con
 
 The `DBLogger` can also be used to control the debug output of ZooDB via the `setVerbosityLevel(level)` method. Setting `level` to `0` means no debugging output. Increasing levels for `level` increase the amount of debug output. The current maximum `level` is `3`.
 
-### DB statistics
+### DB Statistics
 
 The `ZooJdoHelper.getStatistics()` method gives access to the `DBStatistics` class which records numerous server statistics, for example related to page I/O.
 
