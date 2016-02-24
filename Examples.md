@@ -23,5 +23,5 @@ This example demonstrates basic functionality:
 This example demonstrates some more advanced features:
 * How to handle inheritance: Simply extend a persistent class
 * How to use navigation: simplify follow a Java reference (no JOIN on primary keys needed!)
-* Path Queries: query over references, this is similar to multiple JOINs in RDBMS
+* Path Queries: query over references, this is similar to multiple JOINs in RDBMS. For example, querying `teacher.name == "Peter"` on the Course class returns all courses whose teacher is called Peter. Null references always evaluate to false.
 
