@@ -16,12 +16,13 @@ This example demonstrates basic functionality:
 * Extents: a faster query, but without filter
 
 
-### Example 2 - Inheritance, Navigation & Path-Queries
+### Example 2 - Inheritance, Indexing, Navigation & Path-Queries
 
 [Code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex2)
 
 This example demonstrates some more advanced features:
 * How to handle inheritance: Simply extend a persistent class
+* Indexes can be created with `ZooJdoHelper.createIndex(...)`
 * How to use navigation: simplify follow a Java reference (no JOIN on primary keys needed!)
 * Path Queries: query over references, this is similar to multiple JOINs in RDBMS. For example, querying `teacher.name == "Peter"` on the Course class returns all courses whose teacher is called Peter. Null references always evaluate to false.
 
