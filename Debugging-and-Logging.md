@@ -24,4 +24,4 @@ The tools `ZooCheckDb` is a command line tool that prints out numerous statistic
 
 There is also a tool for command line queries: `ZooQuery`
 
-Another tool allows comparing two databases: `ZooCOmpareDb`
+Another tool allows comparing two databases: `ZooCompareDb`
