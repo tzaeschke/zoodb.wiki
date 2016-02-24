@@ -11,7 +11,7 @@ This example demonstrates basic functionality:
 * Create/delete databases
 * How to turn a class into a persistent class: add `extends ZooPC` and an default constructor to the class definition and insert `zooActivateRead()` into getter methods and `zooActivateWrite()` into setter methods
 * Open a database
-* Transparent persistence: Once one persistent object (PC) is made persistent, all reachable objects will be stored as well. Changes to objects are detected automatically (via `zooActivateWrite`).
+* Transparent persistence: Once one persistent object (PC) is made persistent, all reachable objects will be stored as well. Changes to objects are detected automatically (via `zooActivateWrite()`).
 * Basic queries
 * Extents: a faster query, but without filter
 
