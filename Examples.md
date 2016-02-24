@@ -5,7 +5,7 @@ ZooDB contains usage examples in the [`/examples`](https://github.com/tzaeschke/
 
 ### Example 1 - Basic Usage
 
-[Code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex1)
+[Example code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex1)
 
 This example demonstrates basic functionality:
 * Create/delete databases
@@ -18,7 +18,7 @@ This example demonstrates basic functionality:
 
 ### Example 2 - Inheritance, Indexing, Navigation & Path-Queries
 
-[Code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex2)
+[Example code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex2)
 
 This example demonstrates some more advanced features:
 * How to handle inheritance: Simply extend a persistent class
@@ -26,3 +26,14 @@ This example demonstrates some more advanced features:
 * How to use navigation: simplify follow a Java reference (no JOIN on primary keys needed!)
 * Path Queries: query over references, this is similar to multiple JOINs in RDBMS. For example, querying `teacher.name == "Peter"` on the Course class returns all courses whose teacher is called Peter. Null references always evaluate to false.
 
+### Example 3 - Access objects outside of transaction with non-transactional read
+
+[Example code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex3)
+
+This example that shows how to access object outside of transactions with non-transactional read. 
+This can be useful in GUI applications where a transaction should be closed most of the time,
+while the GUI should still be able to read data from the database.
+
+Note that in a setting with multiple concurrent persistence managers, this may result in inconsistencies because any values that were read outside of a transaction may be outdated by the time when the next transaction commits. 
+
+Non-transactional can be configured on different levels, for example on the `PersistenceManagerFasctory` or on the `Transaction`.
