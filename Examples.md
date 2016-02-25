@@ -26,7 +26,7 @@ This example demonstrates some more advanced features:
 * How to use navigation: simplify follow a Java reference (no JOIN on primary keys needed!)
 * Path Queries: query over references, this is similar to multiple JOINs in RDBMS. For example, querying `teacher.name == "Peter"` on the Course class returns all courses whose teacher is called Peter. Null references always evaluate to false.
 
-### Example 3 - Access objects outside of transaction with non-transactional read
+### Example 3 - Accessing Objects Outside of Transactions with Non-Transactional Read
 
 [Example code](https://github.com/tzaeschke/zoodb/tree/master/examples/org/zoodb/jdo/ex3)
 
