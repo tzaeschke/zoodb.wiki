@@ -20,6 +20,14 @@ or for all queries:
 
     pm.setIgnoreCache(true);
 
+
+
+**Query Parameters**
+
+Using parameters in queries can improve performance if queries are frequently reused. Parameters are best declared via `Query.declareParameters(..)`. 
+Declaration via the `parameters` keyword in a query may be a bit slower to compile. Especially implicit parameters via `:parameterName` should best be avoided because their type can sometimes not be determined during compile time.
+
+
 ### Commit()
 Commit can be sped up by retaining the values (to reduce memory consumption they are normally 'hollowed', which takes time):
 
