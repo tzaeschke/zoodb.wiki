@@ -8,7 +8,7 @@ The `DBTracer` class allows tracking calls to the ZooDB API. Calls can be printe
 
 ### DBLogger
 
-The `DBLogger` has a public static Java `Logger` instance, which can also be configured via `DBLogger.setLoggingLevel()`. The logging level is also used by the `DBLogger` to control the output of it's own INFO, WARNING and SEVERE messages.
+The `DBLogger` has a public static Java `Logger` instance, which can be configured via `DBLogger.setLoggingLevel()`. The logging level is also used by the `DBLogger` to control the output of it's own INFO, WARNING and SEVERE messages. When using the `Logger` without `DBLogger.setLoggingLevel()`, the Logger must be connected to a console, otherwise it will not show any messages.
 
 The `DBLogger` can also be used to control the debug output of ZooDB via the `setVerbosityLevel(level)` method. Setting `level` to `0` means no debugging output. Increasing levels for `level` increase the amount of debug output. The current maximum `level` is `3`.
 
