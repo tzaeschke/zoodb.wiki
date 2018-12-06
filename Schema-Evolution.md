@@ -1,0 +1,34 @@
+Schema Evolution allows modifying the class schema (fields/classes/...) or stored classes.
+
+Please be aware that the schema evolution functionality is not fully developed. Class operations (add/remove/rename) should all work. Fields operations should always work for primitive fields, arrays and references to persistent objects. Fields with References Simple operations should work (add/remove/rename classes and fields of type primitive, array or refere) Note that
+
+In order to evolve the schema we first have to open a transaction, just as we do for normal database access:
+
+`pm.currentTransaction().begin();`
+
+Here are some examples how this works:
+
+		
+		ZooClass s1 = ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName());
+		s1.rename(TestClassSmall.class.getName());
+//		private int myInt;
+//		private long myLong;
+//		private String myString;
+//		private int[] myInts;
+//		private Object refO;
+//		private TestClassTiny refP;
+
+		s1.getField("_int").remove();
+		s1.addField("myInt", Integer.TYPE);
+		s1.getField("_long").rename("myLong");
+		s1.addField("myString", String.class);
+		s1.addField("myInts", Integer[].class);
+		s1.addField("refO", Object.class);
+		ZooJdoHelper.schema(pm).addClass(TestClassTiny.class);
+		//Omit one field to trigger error
+		//s1.addField("refP", TestClassTiny.class);
+		
+		pm.currentTransaction().commit();
+
+
+ZooDB
