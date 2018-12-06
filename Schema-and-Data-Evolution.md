@@ -24,15 +24,13 @@ s1.rename(TestClassSmall.class.getName());
 
 Remove a Class
 
-ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName()).remove();
+`ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName()).remove();`
 
-For modifying fields we first need to get the class:
-	
-ZooClass s1 = ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName());
-
-Then we can add attributes:
+For modifying fields we first need to get the class object, then we can add attributes:
 
 ```
+ZooClass s1 = ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName());
+
 //private int myInt;
 s1.addField("myInt", Integer.TYPE);
 
