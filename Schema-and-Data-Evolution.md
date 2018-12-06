@@ -1,9 +1,9 @@
 Schema/Data Evolution allows modifying the class schema (fields/classes/...) of stored classes and objects. There are two main areas to consider: Schema evolution (changing class/field structure such as names and types) and Data evolution (initializing new fields, changing field values, ...).
 
 **Please be aware that the Schema/Data evolution functionality in ZooDB is not fully developed**. 
-_Schema evolution (add/remove/rename) on classes and fields should all work. Data evolution operations are currently limited to Fields operations should always work for primitive fields, arrays and references to persistent objects. Fields with References Simple operations should work (add/remove/rename classes and fields of type primitive, array or references to other persistent objects), but data evolution on more complex types (Lists, SCOs, ...) is currently not supported._
+_Schema evolution (add/remove/rename) on classes and fields should all work. Data evolution operations on classes (create/remove instance) also work. Data operations on fields are currently limited to primitive fields, arrays and references to other persistent objects. Data operations on fields with more complex types (Lists, SCOs, ...) are currently not supported._
 
-Also: Things should either work or throw an `UnsupportedOperationException`. If an operation executes, but the result is unexpected/wrong, please consider filing an Issue/Ticket.
+Generally: Things should either work or throw an `UnsupportedOperationException`. If an operation executes, but the result is unexpected/wrong, please consider filing an Issue/Ticket.
 
 ### Schema Evolution Examples ### 
 
