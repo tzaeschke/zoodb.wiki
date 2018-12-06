@@ -65,3 +65,28 @@ Field type and super classes: Changing the type of a field (for example `int` to
 
 ### Data Evolution Examples ###
 
+The data evolution API allows creating or removing objects from the database even if there is no matching Java class in the application. It also allows reading and writing field values of any object in the database. All access to the objects works via object handles, called `ZooHandle`. We can get object handles via the OID (Object ID) or via the class schema.
+
+This example shows how to read and write the value of a field of an object with a known OID:
+
+```
+ZooHandle hdl = ZooJdoHelper.schema(pm).getHandle(oid1);
+//generic 'get'
+int myInt1 = (int) hdl.getValue("myIntegerField"));
+//typed 'get'
+int myInt2 = hdl.getAttrInt("myIntegerField"));
+//write
+hdl.setValue("myIntegerField", 42);
+```
+
+We can also follow references:
+
+```
+//Get OID of referenced Object
+Object myOID = hdl.getAttrRefOID("myReference"));
+//Get Handle of referenced object
+ZooHandle myHandle = hdl.getAttrRefHandle("myReference"));
+```
+
+
+
