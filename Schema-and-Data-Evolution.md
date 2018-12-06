@@ -5,7 +5,7 @@ _Schema evolution (add/remove/rename) on classes and fields should all work. Dat
 
 Also: Things should either work or throw an `UnsupportedOperationException`. If an operation executes, but the result is unexpected/wrong, please consider filing an Issue/Ticket.
 
-### Examples ### 
+### Schema Evolution Examples ### 
 
 In order to evolve the schema/data we first have to open a transaction, just as we do for normal database access:
 
@@ -57,8 +57,11 @@ Rename field:
 		
 `s1.getField("_int").rename("myInt");`
 
+Finally we need to commit the changes:
 
-		pm.currentTransaction().commit();
+`pm.currentTransaction().commit();`
 
+Field type and super classes: Changing the type of a field (for example `int` to `long`) or changing the super-class of a class is not directly possible. Instead you would need to create a new field or class, then use data evolution (next section) to migrate data to the new field or class, then remove the old field or class and finally rename the new field or class to match the name of the field or class whose type or super class needed to be changed.
 
-ZooDB
+### Data Evolution Examples ###
+
