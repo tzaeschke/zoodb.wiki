@@ -83,10 +83,24 @@ We can also follow references:
 
 ```
 //Get OID of referenced Object
-Object myOID = hdl.getAttrRefOID("myReference"));
+long myOID = hdl.getAttrRefOID("myReference"));
 //Get Handle of referenced object
 ZooHandle myHandle = hdl.getAttrRefHandle("myReference"));
 ```
 
+We can also process all objects of a class (including subclasses, if desired): 
 
+```
+ZooClass s1 = ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName());
+Iterator<ZooHandle> iter = s1.getHandleIterator(true);
+```
 
+Btw, the OIDs used by the Schema/Data API are the same that can use in the JDO API, the only difference is that JDO returns the type `Object`, which we need to cast to Long/long before using it in the Schema API:
+
+`long oid = (Long) JDOHelper.getObjectId(anyPersistentObject);`
+
+To load an object via it's OID in JDO:
+
+`Object o = pm.getObjectById(oid);`
+
+The API should be mostly selfexplanatory. If you have questions or suggestions please let as know, we will add it to the wiki.
