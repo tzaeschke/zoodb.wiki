@@ -5,7 +5,7 @@ _Schema evolution (add/remove/rename) on classes and fields should all work. Dat
 
 Also: Things should either work or throw an `UnsupportedOperationException`. If an operation executes, but the result is unexpected/wrong, please consider filing an Issue/Ticket.
 
-###Examples### 
+### Examples ### 
 
 In order to evolve the schema/data we first have to open a transaction, just as we do for normal database access:
 
@@ -13,36 +13,53 @@ In order to evolve the schema/data we first have to open a transaction, just as 
 
 Adding a class (by default not necessary because new classes are added automatically by ZooDB):
 
-		ZooJdoHelper.schema(pm).addClass(TestClassTiny.class);
+`ZooJdoHelper.schema(pm).addClass(TestClassTiny.class);`
 	
 Rename a class:
 
+```
 ZooClass s1 = ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName());
 s1.rename(TestClassSmall.class.getName());
+```
 
 Remove a Class
 
+ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName()).remove();
+
 For modifying fields we first need to get the class:
 	
-		ZooClass s1 = ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName());
-		s1.rename(TestClassSmall.class.getName());
-//		private int myInt;
-//		private long myLong;
-//		private String myString;
-//		private int[] myInts;
-//		private Object refO;
-//		private TestClassTiny refP;
+ZooClass s1 = ZooJdoHelper.schema(pm).getClass(TestClassTiny.class.getName());
 
-		s1.getField("_int").remove();
-		s1.addField("myInt", Integer.TYPE);
-		s1.getField("_long").rename("myLong");
-		s1.addField("myString", String.class);
-		s1.addField("myInts", Integer[].class);
-		s1.addField("refO", Object.class);
-		ZooJdoHelper.schema(pm).addClass(TestClassTiny.class);
-		//Omit one field to trigger error
-		//s1.addField("refP", TestClassTiny.class);
+Then we can add attributes:
+
+```
+//private int myInt;
+s1.addField("myInt", Integer.TYPE);
+
+//private long myLong;
+s1.getField("_long").rename("myLong");
+
+//private String myString;
+s1.addField("myString", String.class);
+
+//private int[] myInts;
+s1.addField("myInts", Integer[].class);
+
+//private Object refO;
+s1.addField("refO", Object.class);
+
+//private TestClassTiny refP;
+s1.addField("refP", TestClassTiny.class);
+```
+Remove field:
+
+`s1.getField("_int").remove();`
+
+Rename field:
 		
+`s1.getField("_int").rename("myInt");`
+
+
 		pm.currentTransaction().commit();
 
 
